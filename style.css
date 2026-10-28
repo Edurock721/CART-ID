@@ -129,6 +129,32 @@ body {
     gap: 15px;
 }
 
+.identity-details-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.identity-details-row > .form-group {
+    min-width: 0;
+}
+
+.cedula-control {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 6px;
+}
+
+.cedula-control #cedula-prefijo {
+    min-width: 0;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.identity-details-row input[type="date"] {
+    min-width: 0;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
 label {
     font-size: 0.9rem;
     color: #A0A0B0;

@@ -179,10 +179,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderAdminUsers();
     }
 
-    btnAdmin.addEventListener('click', openAdminModal);
-    adminCloseBtn.addEventListener('click', () => { adminModal.style.display = 'none'; });
+    if (btnAdmin && adminModal) {
+        btnAdmin.addEventListener('click', openAdminModal);
+    }
+    if (adminCloseBtn && adminModal) {
+        adminCloseBtn.addEventListener('click', () => { adminModal.style.display = 'none'; });
+    }
 
-    adminCreateBtn.addEventListener('click', async () => {
+    if (adminCreateBtn) adminCreateBtn.addEventListener('click', async () => {
         const email = adminNewUser.value.trim();
         const password = adminNewPass.value;
         if (!email || !password) {
@@ -202,7 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    adminChangeAdminPw.addEventListener('click', async () => {
+    if (adminChangeAdminPw) adminChangeAdminPw.addEventListener('click', async () => {
         const password = prompt('Nueva contraseña (mínimo 10 caracteres):');
         if (password === null) return;
         if (password.length < 10) {
@@ -243,9 +247,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         infoBack: document.getElementById('info-back'),
         contactoEmergencia: document.getElementById('contacto-emergencia'),
         alergico: document.getElementById('alergico'),
+        cedulaPrefijo: document.getElementById('cedula-prefijo'),
         cedula: document.getElementById('cedula'),
         jerarquia: document.getElementById('jerarquia')
     };
+
+    function validateCedula() {
+        const digits = inputs.cedula.value;
+        const isValid = /^[0-9]{6,8}$/.test(digits);
+        inputs.cedula.setCustomValidity(
+            !digits || isValid
+                ? ''
+                : 'Escribe entre 6 y 8 dígitos, sin letras ni símbolos.'
+        );
+    }
+
+    inputs.cedula.addEventListener('input', () => {
+        inputs.cedula.value = inputs.cedula.value.replace(/[^0-9]/g, '').slice(0, 8);
+        validateCedula();
+    });
+    inputs.cedulaPrefijo.addEventListener('change', updatePreviews);
 
     const previews = {
         nombres: document.getElementById('preview-nombres'),
@@ -276,7 +297,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         previews.rol.textContent = inputs.rol.value || 'Estudiante';
-        previews.cedula.textContent = inputs.cedula.value || '-';
+        previews.cedula.textContent = inputs.cedula.value
+            ? `${inputs.cedulaPrefijo.value}-${inputs.cedula.value}`
+            : '-';
         previews.jerarquia.textContent = inputs.jerarquia.value || 'N/A';
         previews.encabezadoFront.textContent = inputs.encabezadoFront.value || 'REPUBLICA BOLIVARIANA DE VENEZUELA';
         previews.infoBack.textContent = inputs.infoBack.value || 'Este carnet es personal e intransferible. Identifica al portador como miembro activo de la institución. En caso de emergencia favor contactarse al número escaneable en el código QR.';
@@ -461,6 +484,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const exportBtn = document.getElementById('export-btn');
     
     exportBtn.addEventListener('click', async () => {
+        validateCedula();
+        updatePreviews();
+        if (!inputs.cedulaPrefijo.reportValidity() || !inputs.cedula.reportValidity()) return;
+
         exportBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando...';
         exportBtn.disabled = true;
 

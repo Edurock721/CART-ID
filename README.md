@@ -2,6 +2,10 @@
 
 La aplicación web es estática y puede publicarse en GitHub Pages. La autenticación centralizada y el directorio de cuentas usan Supabase Auth; no hay registro público.
 
+## Vista previa local
+
+Desde la carpeta del proyecto, ejecuta `npm start` y abre <http://127.0.0.1:8000>. Para reiniciar automáticamente el servidor al editar archivos, instala primero las dependencias con `npm install` y luego usa `npm run dev`. El servidor local solo publica los archivos de la aplicación y escucha en `127.0.0.1`; no expone archivos de configuración privada ni la función de Supabase.
+
 ## Configuración de Supabase
 
 1. En **Authentication → Providers → Email**, deja desactivado el registro público.
