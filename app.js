@@ -5,9 +5,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const authUsername = document.getElementById('auth-username');
     const authPassword = document.getElementById('auth-password');
     const authLoginBtn = document.getElementById('auth-login');
+    const termsAccept = document.getElementById('terms-accept');
     const authControls = document.getElementById('auth-controls');
     const btnLogout = document.getElementById('btn-logout');
     const btnAdmin = document.getElementById('btn-admin');
+    const termsVersion = '2.1';
+    const termsStorageKey = 'cart-id-accepted-terms';
 
     const config = window.UPTBAL_SUPABASE_CONFIG;
     const hasSupabaseConfig = config
@@ -21,9 +24,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         ? window.supabase.createClient(config.url, config.anonKey)
         : null;
     let currentSession = null;
+    let sessionTermsAcceptance = null;
+    let storedTermsAcceptance = false;
+
+    try {
+        storedTermsAcceptance = window.localStorage.getItem(termsStorageKey) === termsVersion;
+    } catch (error) {
+        authMsg.textContent = 'No se pudo comprobar si los términos ya fueron aceptados. Puedes aceptarlos ahora; la aceptación solo se conservará durante esta sesión.';
+    }
+
+    termsAccept.checked = storedTermsAcceptance;
+
+    function hasAcceptedTerms() {
+        return sessionTermsAcceptance === null ? storedTermsAcceptance : sessionTermsAcceptance;
+    }
 
     function showAuthOverlay(show) {
         authOverlay.style.display = show ? 'flex' : 'none';
+    }
+
+    function updateAuthGate() {
+        const isSignedIn = Boolean(currentSession);
+        const accepted = hasAcceptedTerms();
+        authUsername.hidden = isSignedIn;
+        authPassword.hidden = isSignedIn;
+        authLoginBtn.textContent = isSignedIn ? 'Aceptar y continuar' : 'Ingresar';
+        authLoginBtn.disabled = !accepted || (!isSignedIn && !supabase);
+        showAuthOverlay(!isSignedIn || !accepted);
     }
 
     function updateAuthControls() {
@@ -35,7 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function setAuthState(session) {
         currentSession = session;
-        showAuthOverlay(!session);
+        updateAuthGate();
         updateAuthControls();
     }
 
@@ -44,6 +71,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function signIn() {
+        if (!hasAcceptedTerms()) {
+            authMsg.textContent = 'Debes aceptar los Términos y condiciones para ingresar.';
+            return;
+        }
         if (!supabase) {
             authMsg.textContent = 'Falta configurar la clave pública de Supabase en supabase-config.js.';
             return;
@@ -62,7 +93,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         authPassword.value = '';
     }
 
-    authLoginBtn.addEventListener('click', signIn);
+    termsAccept.addEventListener('change', () => {
+        sessionTermsAcceptance = termsAccept.checked;
+        if (supabase || currentSession) authMsg.textContent = '';
+        try {
+            if (termsAccept.checked) {
+                window.localStorage.setItem(termsStorageKey, termsVersion);
+                storedTermsAcceptance = true;
+            } else {
+                window.localStorage.removeItem(termsStorageKey);
+                storedTermsAcceptance = false;
+            }
+        } catch (error) {
+            authMsg.textContent = termsAccept.checked
+                ? 'No se pudo guardar la aceptación en este dispositivo; se conservará solo hasta que cierres o recargues esta pestaña.'
+                : 'No se pudo retirar la aceptación guardada en este dispositivo. El acceso queda bloqueado en esta pestaña; borra los datos del sitio para retirarla también al volver a abrirlo.';
+        }
+        updateAuthGate();
+    });
+
+    authLoginBtn.addEventListener('click', () => {
+        if (currentSession) {
+            if (hasAcceptedTerms()) setAuthState(currentSession);
+            return;
+        }
+        signIn();
+    });
     authPassword.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') signIn();
     });

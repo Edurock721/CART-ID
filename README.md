@@ -21,7 +21,7 @@ Desde la carpeta del proyecto, ejecuta `npm start` y abre <http://127.0.0.1:8000
    ```
 
    La función utiliza los secretos gestionados por Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY`). La clave privilegiada se queda del lado del servidor; nunca la copies al sitio ni a GitHub.
-6. Publica en GitHub Pages `index.html`, `app.js`, `supabase-config.js`, `style.css` y `assets/`.
+6. Publica en GitHub Pages `index.html`, `app.js`, `supabase-config.js`, `style.css`, `terminos-condiciones.html` y `assets/`.
 
 El panel usa la función `admin-users`, que valida el JWT y exige `app_metadata.role = admin` antes de listar, crear, bloquear, restablecer contraseñas o eliminar cuentas. Las cuentas administradoras no se pueden bloquear ni eliminar desde este panel. Las contraseñas nuevas deben tener al menos 10 caracteres.
 

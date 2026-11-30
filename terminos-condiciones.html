@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D2B90">
+    <title>Términos y condiciones | CART-ID</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, sans-serif;
+            line-height: 1.65;
+            color: #f4f4f9;
+            background: #171821;
+        }
+        body { margin: 0; padding: 32px 16px; }
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 16px;
+            background: #22232e;
+        }
+        h1, h2 { line-height: 1.25; }
+        h1 { color: #e2b45f; }
+        h2 { margin-top: 28px; color: #a6c76c; font-size: 1.2rem; }
+        a { color: #e2b45f; }
+        .version { color: #c5c6cf; font-size: .95rem; }
+        .back { display: inline-block; margin-bottom: 20px; }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            main { padding: 20px; }
+        }
+        @media print {
+            :root { color-scheme: light; color: #111; background: white; }
+            body { padding: 0; }
+            main { max-width: none; border: 0; background: white; }
+            h1, h2 { color: #111; }
+            a { color: #111; }
+            .back { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="back" href="index.html">Volver a CART-ID</a>
+        <h1>Términos y condiciones de uso de CART-ID</h1>
+        <p class="version">Versión 2.1 · Última actualización: 30 de noviembre de 2026</p>
+
+        <p>Estos términos explican las condiciones para utilizar CART-ID, una aplicación para preparar y descargar carnets institucionales. Al marcar la casilla de aceptación en la pantalla de acceso, confirmas que los leíste y aceptas cumplirlos. Si no estás de acuerdo, no aceptes los términos ni uses la aplicación.</p>
+
+        <h2>1. Quién puede utilizar la aplicación</h2>
+        <p>El acceso requiere una cuenta habilitada por la persona administradora de la institución. No hay registro público. Cada usuario es responsable de mantener la confidencialidad de sus credenciales, cerrar su sesión en dispositivos compartidos y notificar al administrador si sospecha que otra persona usa su cuenta. No compartas tu contraseña ni uses una cuenta ajena.</p>
+
+        <h2>2. Permisos del dispositivo</h2>
+        <ul>
+            <li><strong>Cámara:</strong> solo se solicita cuando eliges la opción para tomar una foto. Puedes denegar o revocar el permiso desde el navegador o los ajustes del dispositivo; en ese caso, puedes subir una imagen existente si la función está disponible.</li>
+            <li><strong>Fotos y archivos:</strong> al elegir subir una foto, logo o firma, el navegador o sistema abre el selector de archivos para que selecciones el recurso. CART-ID no necesita acceso general a todos los archivos del dispositivo.</li>
+            <li><strong>Internet:</strong> se necesita conexión para iniciar sesión, validar la cuenta y cargar los recursos en línea. El inicio de sesión y la gestión de cuentas utilizan Supabase.</li>
+        </ul>
+        <p>CART-ID no solicita acceso al micrófono ni a la ubicación para las funciones descritas en estos términos. Los permisos pueden administrarse desde los ajustes del navegador o del dispositivo.</p>
+
+        <h2>3. Información que ingresas y cómo se utiliza</h2>
+        <p>La información que escribes para elaborar el carnet —por ejemplo, nombres, apellidos, cédula, fecha de nacimiento, rol, teléfono de emergencia y alergias— se utiliza en el navegador para mostrar y generar la imagen del carnet. En la versión actual, esos datos del formulario y las imágenes seleccionadas no se guardan automáticamente en una cuenta ni se envían intencionalmente a Supabase; Supabase se utiliza para autenticación y administración de cuentas. Al descargar o compartir el carnet, tú decides dónde se conserva y quién puede verlo.</p>
+        <p>La aplicación conserva en el almacenamiento local del navegador una marca técnica de que aceptaste esta versión de los términos. No contiene la información del carnet. Si borras los datos del navegador o cambias de dispositivo o navegador, se te pedirá aceptar nuevamente.</p>
+        <p>Al cargar la página, el navegador también se conecta a servicios externos que proveen la autenticación o bibliotecas de la aplicación. Esos servicios pueden recibir datos técnicos habituales de conexión conforme a sus propias políticas. No escribas en CART-ID datos de otra persona sin autorización o una finalidad institucional legítima.</p>
+
+        <h2>4. Información visible en el código QR y en el carnet</h2>
+        <p>El código QR puede incluir el nombre completo, el teléfono de emergencia y la información de alergias que ingresaste. Cualquier persona que tenga el carnet y un lector de QR puede acceder a ese contenido. El archivo PNG descargado también puede contener datos personales e imágenes. Verifica los datos antes de exportar, limita su distribución y no incluyas información que no deba quedar visible para quien tenga el carnet.</p>
+
+        <h2>5. Uso adecuado</h2>
+        <p>Te comprometes a utilizar CART-ID para fines institucionales autorizados y a ingresar información correcta y pertinente. No debes:</p>
+        <ul>
+            <li>crear, alterar o usar carnets para suplantar identidades, cometer fraude o aparentar autorizaciones que no tienes;</li>
+            <li>ingresar datos personales o de salud de terceros sin autorización o fundamento institucional;</li>
+            <li>intentar acceder sin autorización a cuentas, datos, sistemas o funciones administrativas;</li>
+            <li>compartir credenciales, evadir controles de acceso o interferir con el funcionamiento o la seguridad de la aplicación; ni</li>
+            <li>usar la aplicación de forma ilegal, abusiva o contraria a las instrucciones de la institución.</li>
+        </ul>
+
+        <h2>6. Administración de cuentas y disponibilidad</h2>
+        <p>La persona administradora autorizada gestiona las cuentas y puede crear, bloquear, desbloquear o eliminar usuarios conforme a las necesidades de la institución. El acceso puede suspenderse cuando una cuenta deje de estar autorizada o se incumplan estos términos. CART-ID requiere servicios externos y conexión a Internet para algunas funciones, por lo que su disponibilidad puede variar. Conserva una copia descargada del carnet si necesitas utilizarla posteriormente.</p>
+
+        <h2>7. Responsabilidades al generar y utilizar carnets</h2>
+        <p>Antes de distribuir un carnet, verifica la identidad, exactitud y autorización de los datos, así como la calidad de la imagen exportada. La institución y las personas autorizadas deben determinar quién puede emitir, aprobar, distribuir y aceptar los carnets. La aplicación es una herramienta de diseño y no verifica por sí sola la identidad de las personas ni la validez institucional de un carnet.</p>
+
+        <h2>8. Seguridad y privacidad</h2>
+        <p>Protege los dispositivos y archivos descargados, especialmente cuando contienen números de identificación o información de salud. La aplicación no reemplaza los procedimientos institucionales para tratar datos personales. Si detectas un acceso no autorizado, pérdida de información o un uso indebido de una cuenta, informa al administrador de CART-ID o de la institución.</p>
+
+        <h2>9. Cambios a estos términos</h2>
+        <p>Estos términos pueden actualizarse para reflejar cambios en las funciones, permisos o requisitos de uso. Cuando cambie la versión que se exige aceptar, CART-ID volverá a solicitar tu consentimiento antes de permitir el acceso. La versión y fecha de actualización aparecen al inicio de esta página.</p>
+
+        <h2>10. Aceptación y retiro del consentimiento</h2>
+        <p>La casilla de aceptación es obligatoria para iniciar sesión o continuar usando una sesión abierta. La aceptación se recuerda en el navegador y dispositivo donde se realizó. Para retirar tu aceptación, cierra tu sesión y desmarca la casilla en la pantalla de acceso; para volver a usar CART-ID, será necesario aceptar los términos vigentes. También puedes dejar de usar la aplicación y cerrar tu sesión.</p>
+    </main>
+</body>
+</html>

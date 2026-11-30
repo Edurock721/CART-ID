@@ -5,8 +5,9 @@ CART-ID permite preparar un carnet institucional por ambos lados y descargarlo c
 ## 1. Acceso
 
 1. Abre CART-ID en el navegador o en la aplicación Android.
-2. Escribe el correo y la contraseña asignados por el administrador y pulsa **Ingresar**. También puedes pulsar Enter desde el campo de contraseña.
-3. Para salir, pulsa **Cerrar sesión** en la parte superior.
+2. Lee los [Términos y condiciones](./terminos-condiciones.html), marca la casilla de aceptación y luego escribe el correo y la contraseña asignados por el administrador. Pulsa **Ingresar**; también puedes pulsar Enter desde el campo de contraseña una vez habilitado el botón.
+3. La aceptación se recuerda en el dispositivo y navegador donde se hizo. Si borras sus datos, tendrás que aceptar los términos nuevamente.
+4. Para salir, pulsa **Cerrar sesión** en la parte superior.
 
 No hay registro público ni opción de recuperar la contraseña desde la pantalla de acceso. Si no tienes una cuenta o no puedes ingresar, contacta al administrador.
 
