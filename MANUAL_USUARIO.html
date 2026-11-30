@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D2B90">
+    <title>Manual de usuario | CART-ID</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, sans-serif;
+            line-height: 1.65;
+            color: #f4f4f9;
+            background: #171821;
+        }
+        body { margin: 0; padding: 32px 16px; }
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 16px;
+            background: #22232e;
+        }
+        h1, h2, h3 { line-height: 1.25; }
+        h1 { color: #e2b45f; }
+        h2 { margin-top: 28px; color: #a6c76c; font-size: 1.2rem; }
+        h3 { margin-top: 24px; color: #e2b45f; font-size: 1.05rem; }
+        a { color: #e2b45f; }
+        .page-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+        .page-links a { display: inline-block; }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            main { padding: 20px; }
+        }
+        @media print {
+            :root { color-scheme: light; color: #111; background: white; }
+            body { padding: 0; }
+            main { max-width: none; border: 0; background: white; }
+            h1, h2, h3 { color: #111; }
+            a { color: #111; }
+            .page-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <nav class="page-links" aria-label="Navegación">
+            <a href="index.html">Volver a CART-ID</a>
+            <a href="terminos-condiciones.html">Términos y condiciones</a>
+        </nav>
+        <h1>Manual de usuario de CART-ID</h1>
+        <p>CART-ID permite preparar un carnet institucional por ambos lados y descargarlo como una imagen PNG. La vista previa se actualiza mientras se editan los datos.</p>
+
+        <h2>1. Acceso</h2>
+        <ol>
+            <li>Abre CART-ID en el navegador o en la aplicación Android.</li>
+            <li>Lee los <a href="terminos-condiciones.html">Términos y condiciones</a>, marca la casilla de aceptación y luego escribe el correo y la contraseña asignados por el administrador. Pulsa <strong>Ingresar</strong>; también puedes pulsar Enter desde el campo de contraseña una vez habilitado el botón.</li>
+            <li>La aceptación se recuerda en el dispositivo y navegador donde se hizo. Si borras sus datos, tendrás que aceptar los términos nuevamente.</li>
+            <li>Para salir, pulsa <strong>Cerrar sesión</strong> en la parte superior.</li>
+        </ol>
+        <p>No hay registro público ni opción de recuperar la contraseña desde la pantalla de acceso. Si no tienes una cuenta o no puedes ingresar, contacta al administrador.</p>
+
+        <h2>2. Crear un carnet</h2>
+        <p>Completa el panel <strong>Datos del Estudiante/Personal</strong>. Los cambios se reflejan inmediatamente en la vista previa del frente y del reverso.</p>
+
+        <h3>Datos de identificación</h3>
+        <ul>
+            <li><strong>Nombres</strong> y <strong>Apellidos:</strong> escribe el nombre que debe aparecer en el carnet.</li>
+            <li><strong>Fecha de Nacimiento:</strong> selecciónala en el calendario.</li>
+            <li><strong>C.I. (Cédula):</strong> elige el prefijo <strong>V</strong> o <strong>E</strong> e introduce entre 6 y 8 dígitos. No escribas letras, espacios ni signos; el campo elimina los caracteres que no sean dígitos.</li>
+            <li><strong>Rol / Puesto:</strong> selecciona Estudiante, Profesor, Administrativo, Obrero o Visitante.</li>
+            <li><strong>Jerarquía / Nivel:</strong> es opcional; por ejemplo, Pregrado o Director.</li>
+        </ul>
+        <p>Aunque el formulario marca algunos datos como obligatorios, antes de exportar revisa que nombres, apellidos, fecha, rol y cédula estén completos. La exportación comprueba específicamente el formato de la cédula.</p>
+
+        <h3>Textos del carnet</h3>
+        <ul>
+            <li><strong>Encabezado Frontal:</strong> personaliza la línea del frente. De forma predeterminada aparece “REPUBLICA BOLIVARIANA DE VENEZUELA”.</li>
+            <li><strong>Información Posterior:</strong> escribe las condiciones u otra información que quieras mostrar en el reverso. Si lo dejas vacío, se mostrará el texto predeterminado sobre el uso personal e intransferible del carnet.</li>
+        </ul>
+
+        <h3>Emergencia y salud</h3>
+        <ul>
+            <li>Introduce el <strong>Número de Emergencia</strong> y los detalles de <strong>¿Es Alérgico?</strong> si corresponde.</li>
+            <li>Estos campos se incorporan al código QR del reverso. Si se dejan vacíos, el QR indicará “N/A”.</li>
+        </ul>
+        <p><strong>Privacidad:</strong> el QR contiene el nombre completo, el número de emergencia y la información de alergias como texto que puede leer cualquier persona que lo escanee. No incluyas información que no deba quedar visible para quien tenga acceso al carnet.</p>
+
+        <h3>Foto y logo</h3>
+        <ul>
+            <li>En <strong>Foto de Perfil</strong>, pulsa <strong>Subir</strong> para elegir una imagen del dispositivo, o <strong>Tomar</strong> para abrir la cámara.</li>
+            <li>Al usar la cámara, concede permiso si el navegador o el dispositivo lo solicita. Pulsa <strong>Capturar</strong> para usar la imagen o <strong>Cancelar</strong> para cerrar.</li>
+            <li>En <strong>Logo de Institución</strong>, pulsa <strong>Subir Logo</strong> y selecciona la imagen correspondiente.</li>
+        </ul>
+        <p>La cámara puede requerir que CART-ID se abra mediante HTTPS o desde la aplicación Android. Si no se abre, revisa los permisos de cámara o utiliza la opción <strong>Subir</strong>.</p>
+
+        <h3>Firma del reverso</h3>
+        <ul>
+            <li>En la pestaña <strong>Dibujar</strong>, firma con el mouse o con el dedo y pulsa <strong>Aplicar</strong> para incorporar la firma a la vista previa.</li>
+            <li>Pulsa <strong>Limpiar</strong> para borrar el dibujo y empezar de nuevo.</li>
+            <li>En <strong>Subir</strong>, selecciona una imagen de firma; se recomienda un PNG con fondo transparente.</li>
+        </ul>
+
+        <h2>3. Revisar y exportar</h2>
+        <ol>
+            <li>Comprueba el frente y el reverso en <strong>Vista Previa (En Vivo)</strong>. Verifica especialmente nombres, cédula, fecha, foto, logo, texto posterior y QR.</li>
+            <li>Pulsa <strong>Exportar Carnet</strong>.</li>
+            <li>CART-ID descarga un archivo PNG con ambos lados uno al lado del otro. El nombre comienza con <code>Carnet_UPTBAL_</code> y utiliza el nombre ingresado.</li>
+            <li>En la aplicación Android, la imagen se guarda mediante la función de descargas del dispositivo. En el navegador, aparecerá en las descargas habituales; el navegador puede pedir permiso.</li>
+        </ol>
+        <p>CART-ID no guarda automáticamente los datos del formulario ni los recursos seleccionados. Descarga el PNG antes de cerrar o recargar la página; al volver, tendrás que volver a introducir la información y seleccionar las imágenes.</p>
+
+        <h2>4. Funciones de administración</h2>
+        <p>El botón <strong>Admin</strong> solo aparece para cuentas con permisos de administrador. Desde el panel se puede:</p>
+        <ul>
+            <li><strong>Crear</strong> una cuenta de usuario con correo y contraseña inicial. La contraseña debe tener al menos 10 caracteres.</li>
+            <li>Consultar el correo y el estado de cada cuenta: activa, bloqueada o administradora.</li>
+            <li><strong>Bloquear</strong> o <strong>Desbloquear</strong> cuentas de usuario. La aplicación pide confirmar la acción.</li>
+            <li><strong>Cambiar contraseña</strong> de una cuenta. Se solicita una nueva contraseña de al menos 10 caracteres.</li>
+            <li><strong>Eliminar</strong> permanentemente una cuenta, previa confirmación.</li>
+            <li><strong>Cambiar mi contraseña</strong> para actualizar la contraseña del administrador que inició sesión; debe tener al menos 10 caracteres.</li>
+        </ul>
+        <p>Las cuentas administradoras no se pueden bloquear ni eliminar desde este panel. Para salir del panel, pulsa <strong>Cerrar</strong>; para finalizar la sesión, pulsa <strong>Cerrar sesión</strong> en la pantalla principal.</p>
+
+        <h2>5. Solución de problemas</h2>
+        <ul>
+            <li><strong>No puedo iniciar sesión:</strong> comprueba el correo y la contraseña. Si no tienes credenciales o la contraseña no funciona, contacta al administrador.</li>
+            <li><strong>Aparece un mensaje de configuración de Supabase:</strong> el servicio de acceso no está configurado correctamente; debe revisarlo quien administra CART-ID.</li>
+            <li><strong>No puedo usar la cámara:</strong> permite el acceso a la cámara y abre el sitio mediante HTTPS o usa la aplicación Android. También puedes subir una foto existente.</li>
+            <li><strong>No se descarga el carnet:</strong> permite las descargas en el navegador, comprueba el espacio disponible y vuelve a pulsar <strong>Exportar Carnet</strong>. Si aparece un error, revisa que la cédula tenga de 6 a 8 dígitos.</li>
+            <li><strong>El logo, la foto o la firma desaparecen al recargar:</strong> es el comportamiento esperado; CART-ID no conserva esos archivos ni los datos del formulario entre visitas.</li>
+            <li><strong>El panel de administración no carga:</strong> verifica la conexión a Internet y solicita al administrador que compruebe el servicio de gestión de usuarios.</li>
+        </ul>
+
+        <h2>6. Uso en Android</h2>
+        <p>La aplicación Android necesita conexión a Internet para cargar la versión publicada. Si no logra cargarla, puede mostrar la versión incluida en la aplicación. Una sesión que ya está abierta no se actualiza automáticamente cuando se publica una nueva versión; vuelve a abrir la aplicación para cargar los cambios.</p>
+    </main>
+</body>
+</html>
