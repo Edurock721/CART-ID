@@ -26,7 +26,12 @@
             <img class="auth-logo" src="assets/cart-id-logo.png" alt="CART-ID, carnet digital estudiantil">
             <h2>Acceso</h2>
             <input id="auth-username" type="email" autocomplete="username" placeholder="Correo electrónico">
-            <input id="auth-password" type="password" autocomplete="current-password" placeholder="Contraseña">
+            <div class="password-field">
+                <input id="auth-password" type="password" autocomplete="current-password" placeholder="Contraseña">
+                <button type="button" class="password-toggle" aria-label="Mostrar contraseña" aria-controls="auth-password" aria-pressed="false" title="Mostrar contraseña">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+            </div>
             <label class="terms-consent" for="terms-accept">
                 <input id="terms-accept" type="checkbox">
                 <span>He leído y acepto los <a href="terminos-condiciones.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>.</span>
@@ -304,7 +309,12 @@
             <div class="admin-actions">
                 <div class="admin-create">
                     <input id="admin-new-username" type="email" autocomplete="off" placeholder="Correo del nuevo usuario">
-                    <input id="admin-new-password" type="password" autocomplete="new-password" placeholder="Contraseña inicial (mín. 10 caracteres)" aria-describedby="admin-password-hint">
+                    <div class="password-field admin-password-field">
+                        <input id="admin-new-password" type="password" autocomplete="new-password" placeholder="Contraseña inicial (mín. 10 caracteres)" aria-describedby="admin-password-hint">
+                        <button type="button" class="password-toggle" aria-label="Mostrar contraseña" aria-controls="admin-new-password" aria-pressed="false" title="Mostrar contraseña">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <small id="admin-password-hint">La contraseña inicial debe tener al menos 10 caracteres.</small>
                     <button id="admin-create-btn" class="btn-primary">Crear</button>
                 </div>

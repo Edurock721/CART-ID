@@ -20,7 +20,12 @@
         <div class="auth-panel glass-panel">
             <h2>Acceso</h2>
             <input id="auth-username" placeholder="Usuario (admin para administrador)">
-            <input id="auth-password" type="password" placeholder="Contraseña">
+            <div class="password-field">
+                <input id="auth-password" type="password" placeholder="Contraseña">
+                <button type="button" class="password-toggle" aria-label="Mostrar contraseña" aria-controls="auth-password" aria-pressed="false" title="Mostrar contraseña">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+            </div>
             <div class="auth-actions">
                 <button id="auth-login" class="btn-primary">Ingresar</button>
             </div>
@@ -278,7 +283,12 @@
             <div class="admin-actions">
                 <div class="admin-create">
                     <input id="admin-new-username" placeholder="Nuevo usuario">
-                    <input id="admin-new-password" type="password" placeholder="Contraseña">
+                    <div class="password-field admin-password-field">
+                        <input id="admin-new-password" type="password" placeholder="Contraseña">
+                        <button type="button" class="password-toggle" aria-label="Mostrar contraseña" aria-controls="admin-new-password" aria-pressed="false" title="Mostrar contraseña">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <button id="admin-create-btn" class="btn-primary">Crear</button>
                 </div>
                 <div class="admin-tools">

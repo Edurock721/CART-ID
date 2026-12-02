@@ -12,6 +12,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     const termsVersion = '2.1';
     const termsStorageKey = 'cart-id-accepted-terms';
 
+    document.querySelectorAll('.password-toggle').forEach((toggle) => {
+        const inputId = toggle.getAttribute('aria-controls');
+        const input = inputId ? document.getElementById(inputId) : toggle.parentElement?.querySelector('input');
+        if (!input) return;
+
+        toggle.addEventListener('click', () => {
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            toggle.setAttribute('aria-pressed', String(showPassword));
+            toggle.setAttribute('aria-label', showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+            toggle.title = showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña';
+
+            const icon = toggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-eye', !showPassword);
+                icon.classList.toggle('fa-eye-slash', showPassword);
+            }
+            input.focus();
+        });
+    });
+
     const config = window.UPTBAL_SUPABASE_CONFIG;
     const hasSupabaseConfig = config
         && typeof config.url === 'string'
@@ -192,7 +213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 addButton(
                     user.blocked ? 'Desbloquear' : 'Bloquear',
-                    'btn-secondary',
+                    user.blocked ? 'btn-success' : 'btn-danger',
                     () => runAction(
                         () => callAdminFunction({ action: 'set-blocked', userId: user.id, blocked: !user.blocked }),
                         `${user.blocked ? '¿Desbloquear' : '¿Bloquear'} a ${user.email}?`
