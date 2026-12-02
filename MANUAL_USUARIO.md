@@ -2,6 +2,15 @@
 
 CART-ID permite preparar un carnet institucional por ambos lados y descargarlo como una imagen PNG. La vista previa se actualiza mientras se editan los datos.
 
+## Guía rápida para el folleto
+
+1. **Solicita tu cuenta:** no hay registro público. El administrador debe crearla y entregarte el correo y la contraseña inicial.
+2. **Ingresa:** acepta los Términos y condiciones, escribe tus credenciales y pulsa **Ingresar**.
+3. **Prepara el carnet:** completa los datos, añade la foto y el logo, y revisa el frente y el reverso.
+4. **Descarga:** pulsa **Exportar Carnet** y guarda el archivo PNG antes de salir.
+
+**¿Error al crear una cuenta?** La creación se realiza desde **Admin** y la contraseña inicial debe tener al menos **10 caracteres**. Si cumple ese requisito y el error continúa, comparte con el administrador el mensaje exacto que muestra CART-ID; puede revisar si el correo ya está registrado o si el servicio de cuentas está disponible. No envíes tu contraseña por mensaje.
+
 ## 1. Acceso
 
 1. Abre CART-ID en el navegador o en la aplicación Android.
@@ -76,6 +85,7 @@ Las cuentas administradoras no se pueden bloquear ni eliminar desde este panel. 
 ## 5. Solución de problemas
 
 - **No puedo iniciar sesión:** comprueba el correo y la contraseña. Si no tienes credenciales o la contraseña no funciona, contacta al administrador.
+- **No puedo crear un usuario o aparece un error de contraseña:** solo una cuenta administradora puede crear usuarios. La contraseña inicial debe tener al menos 10 caracteres. Si el error persiste con una contraseña que cumple la longitud, anota el mensaje exacto y comunícalo al administrador; no compartas la contraseña.
 - **Aparece un mensaje de configuración de Supabase:** el servicio de acceso no está configurado correctamente; debe revisarlo quien administra CART-ID.
 - **No puedo usar la cámara:** permite el acceso a la cámara y abre el sitio mediante HTTPS o usa la aplicación Android. También puedes subir una foto existente.
 - **No se descarga el carnet:** permite las descargas en el navegador, comprueba el espacio disponible y vuelve a pulsar **Exportar Carnet**. Si aparece un error, revisa que la cédula tenga de 6 a 8 dígitos.

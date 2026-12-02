@@ -304,7 +304,8 @@
             <div class="admin-actions">
                 <div class="admin-create">
                     <input id="admin-new-username" type="email" autocomplete="off" placeholder="Correo del nuevo usuario">
-                    <input id="admin-new-password" type="password" autocomplete="new-password" placeholder="Contraseña inicial">
+                    <input id="admin-new-password" type="password" autocomplete="new-password" placeholder="Contraseña inicial (mín. 10 caracteres)" aria-describedby="admin-password-hint">
+                    <small id="admin-password-hint">La contraseña inicial debe tener al menos 10 caracteres.</small>
                     <button id="admin-create-btn" class="btn-primary">Crear</button>
                 </div>
                 <div class="admin-tools">

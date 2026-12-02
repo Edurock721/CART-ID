@@ -249,6 +249,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             alert('Ingresa el correo y la contraseña inicial.');
             return;
         }
+        if (password.length < 10) {
+            alert('La contraseña inicial debe tener al menos 10 caracteres.');
+            adminNewPass.focus();
+            return;
+        }
         adminCreateBtn.disabled = true;
         try {
             await callAdminFunction({ action: 'create', email, password });

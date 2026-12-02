@@ -564,8 +564,9 @@ input[type="file"] { display: none; }
 /* Admin Panel Styles */
 .admin-panel { width: 720px; max-width: 95%; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .admin-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-.admin-create { display: flex; gap: 8px; align-items: center; }
+.admin-create { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .admin-create input { padding: 8px 10px; border-radius: 8px; }
+.admin-password-hint { flex: 1 0 100%; color: var(--text-light); font-size: 0.8rem; }
 .admin-list { max-height: 360px; overflow: auto; }
 #admin-user-table { width: 100%; border-collapse: collapse; background: white; color: #222; border-radius: 8px; overflow: hidden; }
 #admin-user-table thead { background: linear-gradient(90deg, var(--accent), #7F3B24); color: white; }
